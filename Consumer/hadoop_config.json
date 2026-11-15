@@ -1,0 +1,11 @@
+{
+  "bootstrap_servers": "127.0.0.1:9092",
+  "topic": "fx.quotes",
+  "group_id": "quotes.hdfs.raw.v1",
+  "namenode_url": "http://127.0.0.1:9870",
+  "datanode_url": "http://127.0.0.1:9864",
+  "hdfs_user": "hadoop",
+  "hdfs_root": "/fx/quotes/raw-v1",
+  "batch_size": 100,
+  "flush_seconds": 2
+}

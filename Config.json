@@ -1,0 +1,20 @@
+{
+  "update_interval_ms": 500,
+  "Number_of_quotes": 2000,
+  "currency_pairs": {
+    "EUR/USD": {"reference_mid": "1.08500", "price_decimals": 5},
+    "GBP/USD": {"reference_mid": "1.27000", "price_decimals": 5}
+  },
+  "providers": {
+    "Provider_A": {
+      "pairs": ["EUR/USD", "GBP/USD"],
+      "spread_bps": "2",
+      "size_base": 1000000
+    },
+    "Provider_B": {
+      "pairs": ["EUR/USD"],
+      "spread_bps": "3",
+      "size_base": 500000
+    }
+  }
+}
