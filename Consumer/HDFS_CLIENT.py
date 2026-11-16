@@ -1,12 +1,31 @@
 """WebHDFS client for the single-DataNode Windows Docker lab."""
 import json
+import os
 from pathlib import Path
 from urllib.parse import quote, urlsplit, urlunsplit
 from uuid import uuid4
 import requests
 def load_config():
     path = Path(__file__).with_name("hadoop_config.json")
-    return json.loads(path.read_text(encoding="utf-8"))
+
+    config = json.loads(
+        path.read_text(encoding="utf-8-sig")
+    )
+
+    config["bootstrap_servers"] = os.getenv(
+        "KAFKA_BOOTSTRAP_SERVERS",
+        config["bootstrap_servers"]
+    )
+
+    config["namenode_url"] = os.getenv(
+        "HDFS_NAMENODE_URL",
+        config["namenode_url"]
+    )
+
+    config["datanode_url"] = os.getenv(
+        "HDFS_DATANODE_URL",
+        config["datanode_url"]
+    )
 class HDFS:
     def __init__(self, config):
         self.config = config

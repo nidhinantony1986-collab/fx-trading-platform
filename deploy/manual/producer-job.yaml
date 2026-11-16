@@ -1,0 +1,27 @@
+apiVersion: batch/v1
+kind: Job
+
+metadata:
+  name: fx-producer-__IMAGE_TAG__
+  namespace: fx-demo
+
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 120
+  ttlSecondsAfterFinished: 86400
+
+  template:
+    spec:
+      restartPolicy: Never
+
+      containers:
+        - name: producer
+          image: fx-producer:__IMAGE_TAG__
+          imagePullPolicy: Never
+
+          env:
+            - name: KAFKA_BOOTSTRAP_SERVERS
+              value: "fx-kafka-shared.fx-demo.svc.cluster.local:19092"
+
+            - name: FX_QUOTE_ROUNDS
+              value: "20"
